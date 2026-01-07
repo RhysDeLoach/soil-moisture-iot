@@ -1,0 +1,58 @@
+<!-- Page Initialization -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Center Home Page Header */
+        h1 {
+            text-align: center;
+        }
+        /* Center the table */
+        table {
+            margin: 0 auto; /* Center the table horizontally */
+        }
+        body {
+            background-image: url('static/plant_background.png');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: 100% 100%;
+        }
+        .text-box{
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px;
+            /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+            display: inline-block;
+        }
+        div {
+            text-align: center;
+        }
+    </style>
+</head>
+<div>
+    <div class="text-box">
+        <h1>
+            {% block header %} Moisture Sensor {% endblock %}
+        </h1>
+    </div>
+</div>
+<body>
+    {% block content %}
+        <form action = "{{url_for('home')}}" method="post">
+            <div>
+                <select name="sensor_selection">
+                    {% for id in all_ids %}
+                    <option value ="{{id}}"> {{id}} </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <br>
+            <div>
+                <input type="submit">
+            </div>
+        </form>
+    {% endblock %}
+</body>

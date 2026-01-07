@@ -1,0 +1,45 @@
+{% extends 'home.html' %}
+
+{% block content %}
+    <br>
+    <div>
+        {{ week_graph_html|safe }}
+    </div>
+    <br>
+    <br>
+    <div>
+        {{ today_graph_html|safe }}
+    </div>
+    <br>
+    <br>
+    <script>
+        function home() {
+            window.location.href = '/';
+        }
+    </script>
+    <div>
+        <input type="submit" value="Return to Sensor Selection" onclick="home()">
+    </div>
+    <br>
+    <br>
+    <br>
+<!-- Table Data Test -->
+<!-- <table border="1">  -->
+    <!-- <thead> -->
+        <!-- Table Headers -->
+        <!-- <tr>  -->
+            <!-- <th>Voltage</th> -->
+            <!-- <th>Time</th> -->
+        <!-- </tr> -->
+    <!-- </thead> -->
+    <!-- <tbody>  -->
+        <!-- Table Data from Database -->
+        <!-- {% for item in data %} -->
+        <!-- <tr> -->
+            <!-- <td>{{item.voltage}}</td> -->
+            <!-- <td>{{item.time}}</td> -->
+        <!-- </tr> -->
+        <!-- {% endfor %} -->
+    <!-- </tbody> -->
+<!-- </table> -->
+{% endblock %}

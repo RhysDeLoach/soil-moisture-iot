@@ -16,14 +16,12 @@
 ###############################################################################
 
 # Import libraries
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request
 import sqlite3
 import pandas as pd
 import paho.mqtt.client as mqtt
 from datetime import datetime, timedelta
-import numpy as np 
 import plotly.graph_objs as go
-import os
 
 app = Flask(__name__)
 
